@@ -392,7 +392,7 @@ namespace BrevoDotNet.Client
         /// <summary>
         /// The base path of the API
         /// </summary>
-        public const string BASE_ADDRESS = "https://api.sendinblue.com/v3";
+        public const string BASE_ADDRESS = "https://api.brevo.com/v3";
 
         /// <summary>
         /// The scheme of the API
@@ -407,7 +407,7 @@ namespace BrevoDotNet.Client
         /// <summary>
         /// The host of the API
         /// </summary>
-        public const string HOST = "api.sendinblue.com";
+        public const string HOST = "api.brevo.com";
 
         /// <summary>
         /// The format to use for DateTime serialization

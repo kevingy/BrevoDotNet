@@ -46,6 +46,7 @@ java -jar "<path>/openapi-generator/modules/openapi-generator-cli/target/openapi
 
 ```cs
 using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.DependencyInjection;
@@ -60,25 +61,25 @@ namespace YourProject
         public static async Task Main(string[] args)
         {
             var host = CreateHostBuilder(args).Build();
-            var api = host.Services.GetRequiredService<IAccountApi>();
-            GetAccountApiResponse apiResponse = await api.GetAccountAsync("todo");
-            GetAccount model = apiResponse.Ok();
+            var smtpApi = host.Services.GetRequiredService<ISMTPApi>();
+
+            var email = new SendSmtpEmail(
+                to: [new SendSmtpEmailToInner("customer@example.com")],
+                subject: "My subject",
+                htmlContent: "Congratulations! You successfully sent this transactional email via Brevo.");
+
+            await smtpApi.SendTransacEmailAsync(email);
         }
 
         public static IHostBuilder CreateHostBuilder(string[] args) => Host.CreateDefaultBuilder(args)
-          .ConfigureApi((context, options) =>
+          .ConfigureApi((context, services, options) =>
           {
-              // the type of token here depends on the api security specifications
-              ApiKeyToken token = new("<your token>", ClientUtils.ApiKeyHeader.Authorization);
+              // Brevo API key is sent in the api-key header as a raw value (no Bearer prefix).
+              ApiKeyToken token = new("<your_api_v3_key>", ClientUtils.ApiKeyHeader.Api_key);
               options.AddTokens(token);
 
               // optionally choose the method the tokens will be provided with, default is RateLimitProvider
               options.UseProvider<RateLimitProvider<ApiKeyToken>, ApiKeyToken>();
-
-              options.ConfigureJsonOptions((jsonOptions) =>
-              {
-                  // your custom converters if any
-              });
 
               options.AddApiHttpClients(builder: builder => builder
                 .AddRetryPolicy(2)
