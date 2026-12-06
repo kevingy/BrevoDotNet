@@ -8,13 +8,13 @@
     <OutputType>Library</OutputType>
     <Authors>Nicolas Mehlei</Authors>
     <Company>Nicolas Mehlei Einzelunternehmung</Company>
-    <AssemblyTitle>OpenAPI Library</AssemblyTitle>
-    <Description>A library generated from a OpenAPI doc</Description>
+    <AssemblyTitle>Brevo API Client Library</AssemblyTitle>
+    <Description>A .NET client library for the Brevo transactional/marketing API, generated from an OpenAPI doc</Description>
     <Copyright>No Copyright</Copyright>
     <RootNamespace>BrevoDotNet</RootNamespace>
     <Version>0.0.1</Version>
     <DocumentationFile>bin\$(Configuration)\$(TargetFramework)\BrevoDotNet.xml</DocumentationFile>
-    <RepositoryUrl>https://github.com/nmehlei/BrevoDotNet</RepositoryUrl>
+    <RepositoryUrl>https://github.com/kevingy/BrevoDotNet</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageReleaseNotes>Minor update</PackageReleaseNotes>
     <Nullable>enable</Nullable>

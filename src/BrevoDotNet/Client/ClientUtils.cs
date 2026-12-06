@@ -48,7 +48,12 @@ namespace BrevoDotNet.Client
             /// <summary>
             /// The api-key header
             /// </summary>
-            Api_key
+            Api_key,
+
+            /// <summary>
+            /// The partner-key header, used by some Brevo endpoints/integrations as an alternative to api-key
+            /// </summary>
+            Partner_key
         }
 
         /// <summary>
@@ -62,6 +67,7 @@ namespace BrevoDotNet.Client
             return value switch
             {
                 ApiKeyHeader.Api_key => "api-key",
+                ApiKeyHeader.Partner_key => "partner-key",
                 _ => throw new System.ComponentModel.InvalidEnumArgumentException(nameof(value), (int)value, typeof(ApiKeyHeader)),
             };
         }
