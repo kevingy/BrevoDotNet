@@ -21,6 +21,11 @@ Regeneration procedure:
 Recommended cadence: check for spec changes periodically (for example each release cycle) rather than on an
 ad-hoc basis, and track the spec version/date alongside the package version.
 
+**Target framework / SDK compatibility:** this library targets `net10.0` (requires the .NET 10 SDK or later to
+build; consumers need a .NET 10-compatible runtime). If regenerating with an older or newer `targetFramework`
+value, update the `TargetFramework` property in `BrevoDotNet.csproj` and `BrevoDotNet.Test.csproj` to match,
+and re-run the full test suite to confirm compatibility.
+
 **CI guidance:** the contract-style tests in `src/BrevoDotNet.Test/Api/NonTransactionalContractTests.cs` and
 `src/BrevoDotNet.Test/Api/TransactionalConfigurationTests.cs` assert request composition (method, path, host,
 auth header) for representative endpoints without calling the live API. Run these as part of every CI build;
@@ -33,7 +38,7 @@ before publishing a new package version.
 ```ps1
 $properties = @(
     'apiName=Api',
-    'targetFramework=net8.0',
+    'targetFramework=net10.0',
     'validatable=true',
     'nullableReferenceTypes=true',
     'hideGenerationTimestamp=true',
@@ -213,7 +218,7 @@ Authentication schemes defined for the API:
 - returnICollection: false
 - sortParamsByRequiredFlag: 
 - sourceFolder: src
-- targetFramework: net8.0
+- targetFramework: net10.0
 - useCollection: false
 - useDateTimeOffset: false
 - useOneOfDiscriminatorLookup: false
