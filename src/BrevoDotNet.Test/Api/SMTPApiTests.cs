@@ -58,7 +58,7 @@ namespace BrevoDotNet.Test.Api
         public async Task BlockNewDomainAsyncTest()
         {
             BlockDomain blockDomain = default!;
-            await _instance.BlockNewDomainAsync(blockDomain);
+            await _instance.BlockNewDomainAsync(blockDomain, TestContext.Current.CancellationToken);
         }
 
         /// <summary>
@@ -68,7 +68,7 @@ namespace BrevoDotNet.Test.Api
         public async Task CreateSmtpTemplateAsyncTest()
         {
             CreateSmtpTemplate smtpTemplate = default!;
-            var response = await _instance.CreateSmtpTemplateAsync(smtpTemplate);
+            var response = await _instance.CreateSmtpTemplateAsync(smtpTemplate, TestContext.Current.CancellationToken);
             var model = response.Created();
             Assert.IsType<CreateModel>(model);
         }
@@ -80,7 +80,7 @@ namespace BrevoDotNet.Test.Api
         public async Task DeleteBlockedDomainAsyncTest()
         {
             string domain = default!;
-            await _instance.DeleteBlockedDomainAsync(domain);
+            await _instance.DeleteBlockedDomainAsync(domain, TestContext.Current.CancellationToken);
         }
 
         /// <summary>
@@ -90,7 +90,7 @@ namespace BrevoDotNet.Test.Api
         public async Task DeleteHardbouncesAsyncTest()
         {
             Client.Option<DeleteHardbounces> deleteHardbounces = default!;
-            await _instance.DeleteHardbouncesAsync(deleteHardbounces);
+            await _instance.DeleteHardbouncesAsync(deleteHardbounces, TestContext.Current.CancellationToken);
         }
 
         /// <summary>
@@ -100,7 +100,7 @@ namespace BrevoDotNet.Test.Api
         public async Task DeleteSmtpTemplateAsyncTest()
         {
             long templateId = default!;
-            await _instance.DeleteSmtpTemplateAsync(templateId);
+            await _instance.DeleteSmtpTemplateAsync(templateId, TestContext.Current.CancellationToken);
         }
 
         /// <summary>
@@ -113,7 +113,7 @@ namespace BrevoDotNet.Test.Api
             Client.Option<string> endDate = default!;
             Client.Option<int> days = default!;
             Client.Option<string> tag = default!;
-            var response = await _instance.GetAggregatedSmtpReportAsync(startDate, endDate, days, tag);
+            var response = await _instance.GetAggregatedSmtpReportAsync(startDate, endDate, days, tag, TestContext.Current.CancellationToken);
             var model = response.Ok();
             Assert.IsType<GetAggregatedReport>(model);
         }
@@ -124,7 +124,7 @@ namespace BrevoDotNet.Test.Api
         [Fact (Skip = "not implemented")]
         public async Task GetBlockedDomainsAsyncTest()
         {
-            var response = await _instance.GetBlockedDomainsAsync();
+            var response = await _instance.GetBlockedDomainsAsync(TestContext.Current.CancellationToken);
             var model = response.Ok();
             Assert.IsType<GetBlockedDomains>(model);
         }
@@ -145,7 +145,7 @@ namespace BrevoDotNet.Test.Api
             Client.Option<string> tags = default!;
             Client.Option<string> messageId = default!;
             Client.Option<long> templateId = default!;
-            var response = await _instance.GetEmailEventReportAsync(limit, offset, startDate, endDate, days, email, varEvent, tags, messageId, templateId);
+            var response = await _instance.GetEmailEventReportAsync(limit, offset, startDate, endDate, days, email, varEvent, tags, messageId, templateId, TestContext.Current.CancellationToken);
             var model = response.Ok();
             Assert.IsType<GetEmailEventReport>(model);
         }
@@ -162,7 +162,7 @@ namespace BrevoDotNet.Test.Api
             Client.Option<string> endDate = default!;
             Client.Option<int> days = default!;
             Client.Option<string> tag = default!;
-            var response = await _instance.GetSmtpReportAsync(limit, offset, startDate, endDate, days, tag);
+            var response = await _instance.GetSmtpReportAsync(limit, offset, startDate, endDate, days, tag, TestContext.Current.CancellationToken);
             var model = response.Ok();
             Assert.IsType<GetReports>(model);
         }
@@ -174,7 +174,7 @@ namespace BrevoDotNet.Test.Api
         public async Task GetSmtpTemplateAsyncTest()
         {
             long templateId = default!;
-            var response = await _instance.GetSmtpTemplateAsync(templateId);
+            var response = await _instance.GetSmtpTemplateAsync(templateId, TestContext.Current.CancellationToken);
             var model = response.Ok();
             Assert.IsType<GetSmtpTemplateOverview>(model);
         }
@@ -188,7 +188,7 @@ namespace BrevoDotNet.Test.Api
             Client.Option<bool> templateStatus = default!;
             Client.Option<long> limit = default!;
             Client.Option<long> offset = default!;
-            var response = await _instance.GetSmtpTemplatesAsync(templateStatus, limit, offset);
+            var response = await _instance.GetSmtpTemplatesAsync(templateStatus, limit, offset, TestContext.Current.CancellationToken);
             var model = response.Ok();
             Assert.IsType<GetSmtpTemplates>(model);
         }
@@ -204,7 +204,7 @@ namespace BrevoDotNet.Test.Api
             Client.Option<long> limit = default!;
             Client.Option<long> offset = default!;
             Client.Option<List<string>> senders = default!;
-            var response = await _instance.GetTransacBlockedContactsAsync(startDate, endDate, limit, offset, senders);
+            var response = await _instance.GetTransacBlockedContactsAsync(startDate, endDate, limit, offset, senders, TestContext.Current.CancellationToken);
             var model = response.Ok();
             Assert.IsType<GetTransacBlockedContacts>(model);
         }
@@ -216,7 +216,7 @@ namespace BrevoDotNet.Test.Api
         public async Task GetTransacEmailContentAsyncTest()
         {
             string uuid = default!;
-            var response = await _instance.GetTransacEmailContentAsync(uuid);
+            var response = await _instance.GetTransacEmailContentAsync(uuid, TestContext.Current.CancellationToken);
             var model = response.Ok();
             Assert.IsType<GetTransacEmailContent>(model);
         }
@@ -232,25 +232,10 @@ namespace BrevoDotNet.Test.Api
             Client.Option<string> messageId = default!;
             Client.Option<DateOnly> startDate = default!;
             Client.Option<DateOnly> endDate = default!;
-            var response = await _instance.GetTransacEmailsListAsync(email, templateId, messageId, startDate, endDate);
+            var response = await _instance.GetTransacEmailsListAsync(email, templateId, messageId, startDate, endDate, TestContext.Current.CancellationToken);
             var model = response.Ok();
             Assert.IsType<GetTransacEmailsList>(model);
         }
-
-        /// <summary>
-        /// Test SendTemplate
-        /// </summary>
-        [Fact (Skip = "not implemented")]
-#pragma warning disable CS0612 // Deliberately exercises the obsolete SendTemplateAsync overload; test itself is skipped pending implementation.
-        public async Task SendTemplateAsyncTest()
-        {
-            long templateId = default!;
-            SendEmail sendEmail = default!;
-            var response = await _instance.SendTemplateAsync(templateId, sendEmail);
-            var model = response.Created();
-            Assert.IsType<SendTemplateEmail>(model);
-        }
-#pragma warning restore CS0612
 
         /// <summary>
         /// Test SendTestTemplate
@@ -260,7 +245,7 @@ namespace BrevoDotNet.Test.Api
         {
             long templateId = default!;
             SendTestEmail sendTestEmail = default!;
-            await _instance.SendTestTemplateAsync(templateId, sendTestEmail);
+            await _instance.SendTestTemplateAsync(templateId, sendTestEmail, TestContext.Current.CancellationToken);
         }
 
         /// <summary>
@@ -270,7 +255,7 @@ namespace BrevoDotNet.Test.Api
         public async Task SendTransacEmailAsyncTest()
         {
             SendSmtpEmail sendSmtpEmail = default!;
-            var response = await _instance.SendTransacEmailAsync(sendSmtpEmail);
+            var response = await _instance.SendTransacEmailAsync(sendSmtpEmail, TestContext.Current.CancellationToken);
             var model = response.Created();
             Assert.IsType<CreateSmtpEmail>(model);
         }
@@ -282,7 +267,7 @@ namespace BrevoDotNet.Test.Api
         public async Task SmtpBlockedContactsEmailDeleteAsyncTest()
         {
             string email = default!;
-            await _instance.SmtpBlockedContactsEmailDeleteAsync(email);
+            await _instance.SmtpBlockedContactsEmailDeleteAsync(email, TestContext.Current.CancellationToken);
         }
 
         /// <summary>
@@ -292,7 +277,7 @@ namespace BrevoDotNet.Test.Api
         public async Task SmtpLogMessageIdDeleteAsyncTest()
         {
             string messageId = default!;
-            await _instance.SmtpLogMessageIdDeleteAsync(messageId);
+            await _instance.SmtpLogMessageIdDeleteAsync(messageId, TestContext.Current.CancellationToken);
         }
 
         /// <summary>
@@ -303,7 +288,7 @@ namespace BrevoDotNet.Test.Api
         {
             long templateId = default!;
             UpdateSmtpTemplate smtpTemplate = default!;
-            await _instance.UpdateSmtpTemplateAsync(templateId, smtpTemplate);
+            await _instance.UpdateSmtpTemplateAsync(templateId, smtpTemplate, TestContext.Current.CancellationToken);
         }
     }
 }

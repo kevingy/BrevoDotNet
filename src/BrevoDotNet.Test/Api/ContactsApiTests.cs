@@ -59,7 +59,7 @@ namespace BrevoDotNet.Test.Api
         {
             long listId = default!;
             AddContactToList contactEmails = default!;
-            var response = await _instance.AddContactToListAsync(listId, contactEmails);
+            var response = await _instance.AddContactToListAsync(listId, contactEmails, TestContext.Current.CancellationToken);
             var model = response.Created();
             Assert.IsType<PostContactInfo>(model);
         }
@@ -73,7 +73,7 @@ namespace BrevoDotNet.Test.Api
             string attributeCategory = default!;
             string attributeName = default!;
             CreateAttribute createAttribute = default!;
-            await _instance.CreateAttributeAsync(attributeCategory, attributeName, createAttribute);
+            await _instance.CreateAttributeAsync(attributeCategory, attributeName, createAttribute, TestContext.Current.CancellationToken);
         }
 
         /// <summary>
@@ -83,7 +83,7 @@ namespace BrevoDotNet.Test.Api
         public async Task CreateContactAsyncTest()
         {
             CreateContact createContact = default!;
-            var response = await _instance.CreateContactAsync(createContact);
+            var response = await _instance.CreateContactAsync(createContact, TestContext.Current.CancellationToken);
             var model = response.Created();
             Assert.IsType<CreateUpdateContactModel>(model);
         }
@@ -95,7 +95,7 @@ namespace BrevoDotNet.Test.Api
         public async Task CreateDoiContactAsyncTest()
         {
             CreateDoiContact createDoiContact = default!;
-            await _instance.CreateDoiContactAsync(createDoiContact);
+            await _instance.CreateDoiContactAsync(createDoiContact, TestContext.Current.CancellationToken);
         }
 
         /// <summary>
@@ -105,7 +105,7 @@ namespace BrevoDotNet.Test.Api
         public async Task CreateFolderAsyncTest()
         {
             CreateUpdateFolder createFolder = default!;
-            var response = await _instance.CreateFolderAsync(createFolder);
+            var response = await _instance.CreateFolderAsync(createFolder, TestContext.Current.CancellationToken);
             var model = response.Created();
             Assert.IsType<CreateModel>(model);
         }
@@ -117,7 +117,7 @@ namespace BrevoDotNet.Test.Api
         public async Task CreateListAsyncTest()
         {
             CreateList createList = default!;
-            var response = await _instance.CreateListAsync(createList);
+            var response = await _instance.CreateListAsync(createList, TestContext.Current.CancellationToken);
             var model = response.Created();
             Assert.IsType<CreateModel>(model);
         }
@@ -130,7 +130,7 @@ namespace BrevoDotNet.Test.Api
         {
             string attributeCategory = default!;
             string attributeName = default!;
-            await _instance.DeleteAttributeAsync(attributeCategory, attributeName);
+            await _instance.DeleteAttributeAsync(attributeCategory, attributeName, TestContext.Current.CancellationToken);
         }
 
         /// <summary>
@@ -140,7 +140,7 @@ namespace BrevoDotNet.Test.Api
         public async Task DeleteContactAsyncTest()
         {
             string email = default!;
-            await _instance.DeleteContactAsync(email);
+            await _instance.DeleteContactAsync(email, TestContext.Current.CancellationToken);
         }
 
         /// <summary>
@@ -150,7 +150,7 @@ namespace BrevoDotNet.Test.Api
         public async Task DeleteFolderAsyncTest()
         {
             long folderId = default!;
-            await _instance.DeleteFolderAsync(folderId);
+            await _instance.DeleteFolderAsync(folderId, TestContext.Current.CancellationToken);
         }
 
         /// <summary>
@@ -160,7 +160,7 @@ namespace BrevoDotNet.Test.Api
         public async Task DeleteListAsyncTest()
         {
             long listId = default!;
-            await _instance.DeleteListAsync(listId);
+            await _instance.DeleteListAsync(listId, TestContext.Current.CancellationToken);
         }
 
         /// <summary>
@@ -169,7 +169,7 @@ namespace BrevoDotNet.Test.Api
         [Fact (Skip = "not implemented")]
         public async Task GetAttributesAsyncTest()
         {
-            var response = await _instance.GetAttributesAsync();
+            var response = await _instance.GetAttributesAsync(TestContext.Current.CancellationToken);
             var model = response.Ok();
             Assert.IsType<GetAttributes>(model);
         }
@@ -181,7 +181,7 @@ namespace BrevoDotNet.Test.Api
         public async Task GetContactInfoAsyncTest()
         {
             string email = default!;
-            var response = await _instance.GetContactInfoAsync(email);
+            var response = await _instance.GetContactInfoAsync(email, TestContext.Current.CancellationToken);
             var model = response.Ok();
             Assert.IsType<GetExtendedContactDetails>(model);
         }
@@ -195,7 +195,7 @@ namespace BrevoDotNet.Test.Api
             string email = default!;
             Client.Option<DateOnly> startDate = default!;
             Client.Option<DateOnly> endDate = default!;
-            var response = await _instance.GetContactStatsAsync(email, startDate, endDate);
+            var response = await _instance.GetContactStatsAsync(email, startDate, endDate, TestContext.Current.CancellationToken);
             var model = response.Ok();
             Assert.IsType<GetContactCampaignStats>(model);
         }
@@ -211,7 +211,7 @@ namespace BrevoDotNet.Test.Api
             Client.Option<DateTime> modifiedSince = default!;
             Client.Option<DateTime> createdSince = default!;
             Client.Option<string> sort = default!;
-            var response = await _instance.GetContactsAsync(limit, offset, modifiedSince, createdSince, sort);
+            var response = await _instance.GetContactsAsync(limit, offset, modifiedSince, createdSince, sort, TestContext.Current.CancellationToken);
             var model = response.Ok();
             Assert.IsType<GetContacts>(model);
         }
@@ -227,7 +227,7 @@ namespace BrevoDotNet.Test.Api
             Client.Option<long> limit = default!;
             Client.Option<long> offset = default!;
             Client.Option<string> sort = default!;
-            var response = await _instance.GetContactsFromListAsync(listId, modifiedSince, limit, offset, sort);
+            var response = await _instance.GetContactsFromListAsync(listId, modifiedSince, limit, offset, sort, TestContext.Current.CancellationToken);
             var model = response.Ok();
             Assert.IsType<GetContacts>(model);
         }
@@ -239,7 +239,7 @@ namespace BrevoDotNet.Test.Api
         public async Task GetFolderAsyncTest()
         {
             long folderId = default!;
-            var response = await _instance.GetFolderAsync(folderId);
+            var response = await _instance.GetFolderAsync(folderId, TestContext.Current.CancellationToken);
             var model = response.Ok();
             Assert.IsType<GetFolder>(model);
         }
@@ -254,7 +254,7 @@ namespace BrevoDotNet.Test.Api
             Client.Option<long> limit = default!;
             Client.Option<long> offset = default!;
             Client.Option<string> sort = default!;
-            var response = await _instance.GetFolderListsAsync(folderId, limit, offset, sort);
+            var response = await _instance.GetFolderListsAsync(folderId, limit, offset, sort, TestContext.Current.CancellationToken);
             var model = response.Ok();
             Assert.IsType<GetFolderLists>(model);
         }
@@ -268,7 +268,7 @@ namespace BrevoDotNet.Test.Api
             long limit = default!;
             long offset = default!;
             Client.Option<string> sort = default!;
-            var response = await _instance.GetFoldersAsync(limit, offset, sort);
+            var response = await _instance.GetFoldersAsync(limit, offset, sort, TestContext.Current.CancellationToken);
             var model = response.Ok();
             Assert.IsType<GetFolders>(model);
         }
@@ -280,7 +280,7 @@ namespace BrevoDotNet.Test.Api
         public async Task GetListAsyncTest()
         {
             long listId = default!;
-            var response = await _instance.GetListAsync(listId);
+            var response = await _instance.GetListAsync(listId, TestContext.Current.CancellationToken);
             var model = response.Ok();
             Assert.IsType<GetExtendedList>(model);
         }
@@ -294,7 +294,7 @@ namespace BrevoDotNet.Test.Api
             Client.Option<long> limit = default!;
             Client.Option<long> offset = default!;
             Client.Option<string> sort = default!;
-            var response = await _instance.GetListsAsync(limit, offset, sort);
+            var response = await _instance.GetListsAsync(limit, offset, sort, TestContext.Current.CancellationToken);
             var model = response.Ok();
             Assert.IsType<GetLists>(model);
         }
@@ -308,7 +308,7 @@ namespace BrevoDotNet.Test.Api
             long limit = default!;
             long offset = default!;
             Client.Option<string> sort = default!;
-            var response = await _instance.GetSegmentsAsync(limit, offset, sort);
+            var response = await _instance.GetSegmentsAsync(limit, offset, sort, TestContext.Current.CancellationToken);
             var model = response.Ok();
             Assert.IsType<GetSegments>(model);
         }
@@ -320,7 +320,7 @@ namespace BrevoDotNet.Test.Api
         public async Task ImportContactsAsyncTest()
         {
             RequestContactImport requestContactImport = default!;
-            var response = await _instance.ImportContactsAsync(requestContactImport);
+            var response = await _instance.ImportContactsAsync(requestContactImport, TestContext.Current.CancellationToken);
             var model = response.Accepted();
             Assert.IsType<CreatedProcessId>(model);
         }
@@ -333,7 +333,7 @@ namespace BrevoDotNet.Test.Api
         {
             long listId = default!;
             RemoveContactFromList contactEmails = default!;
-            var response = await _instance.RemoveContactFromListAsync(listId, contactEmails);
+            var response = await _instance.RemoveContactFromListAsync(listId, contactEmails, TestContext.Current.CancellationToken);
             var model = response.Created();
             Assert.IsType<PostContactInfo>(model);
         }
@@ -345,7 +345,7 @@ namespace BrevoDotNet.Test.Api
         public async Task RequestContactExportAsyncTest()
         {
             RequestContactExport requestContactExport = default!;
-            var response = await _instance.RequestContactExportAsync(requestContactExport);
+            var response = await _instance.RequestContactExportAsync(requestContactExport, TestContext.Current.CancellationToken);
             var model = response.Accepted();
             Assert.IsType<CreatedProcessId>(model);
         }
@@ -359,7 +359,7 @@ namespace BrevoDotNet.Test.Api
             string attributeCategory = default!;
             string attributeName = default!;
             UpdateAttribute updateAttribute = default!;
-            await _instance.UpdateAttributeAsync(attributeCategory, attributeName, updateAttribute);
+            await _instance.UpdateAttributeAsync(attributeCategory, attributeName, updateAttribute, TestContext.Current.CancellationToken);
         }
 
         /// <summary>
@@ -370,7 +370,7 @@ namespace BrevoDotNet.Test.Api
         {
             string email = default!;
             UpdateContact updateContact = default!;
-            await _instance.UpdateContactAsync(email, updateContact);
+            await _instance.UpdateContactAsync(email, updateContact, TestContext.Current.CancellationToken);
         }
 
         /// <summary>
@@ -381,7 +381,7 @@ namespace BrevoDotNet.Test.Api
         {
             long folderId = default!;
             CreateUpdateFolder updateFolder = default!;
-            await _instance.UpdateFolderAsync(folderId, updateFolder);
+            await _instance.UpdateFolderAsync(folderId, updateFolder, TestContext.Current.CancellationToken);
         }
 
         /// <summary>
@@ -392,7 +392,7 @@ namespace BrevoDotNet.Test.Api
         {
             long listId = default!;
             UpdateList updateList = default!;
-            await _instance.UpdateListAsync(listId, updateList);
+            await _instance.UpdateListAsync(listId, updateList, TestContext.Current.CancellationToken);
         }
     }
 }

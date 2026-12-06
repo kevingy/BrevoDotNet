@@ -59,7 +59,7 @@ namespace BrevoDotNet.Test.Api
         {
             long listId = default!;
             AddContactToList contactEmails = default!;
-            var response = await _instance.AddContactToListAsync(listId, contactEmails);
+            var response = await _instance.AddContactToListAsync(listId, contactEmails, TestContext.Current.CancellationToken);
             var model = response.Created();
             Assert.IsType<PostContactInfo>(model);
         }
@@ -71,7 +71,7 @@ namespace BrevoDotNet.Test.Api
         public async Task CreateListAsyncTest()
         {
             CreateList createList = default!;
-            var response = await _instance.CreateListAsync(createList);
+            var response = await _instance.CreateListAsync(createList, TestContext.Current.CancellationToken);
             var model = response.Created();
             Assert.IsType<CreateModel>(model);
         }
@@ -83,7 +83,7 @@ namespace BrevoDotNet.Test.Api
         public async Task DeleteListAsyncTest()
         {
             long listId = default!;
-            await _instance.DeleteListAsync(listId);
+            await _instance.DeleteListAsync(listId, TestContext.Current.CancellationToken);
         }
 
         /// <summary>
@@ -97,7 +97,7 @@ namespace BrevoDotNet.Test.Api
             Client.Option<long> limit = default!;
             Client.Option<long> offset = default!;
             Client.Option<string> sort = default!;
-            var response = await _instance.GetContactsFromListAsync(listId, modifiedSince, limit, offset, sort);
+            var response = await _instance.GetContactsFromListAsync(listId, modifiedSince, limit, offset, sort, TestContext.Current.CancellationToken);
             var model = response.Ok();
             Assert.IsType<GetContacts>(model);
         }
@@ -112,7 +112,7 @@ namespace BrevoDotNet.Test.Api
             Client.Option<long> limit = default!;
             Client.Option<long> offset = default!;
             Client.Option<string> sort = default!;
-            var response = await _instance.GetFolderListsAsync(folderId, limit, offset, sort);
+            var response = await _instance.GetFolderListsAsync(folderId, limit, offset, sort, TestContext.Current.CancellationToken);
             var model = response.Ok();
             Assert.IsType<GetFolderLists>(model);
         }
@@ -124,7 +124,7 @@ namespace BrevoDotNet.Test.Api
         public async Task GetListAsyncTest()
         {
             long listId = default!;
-            var response = await _instance.GetListAsync(listId);
+            var response = await _instance.GetListAsync(listId, TestContext.Current.CancellationToken);
             var model = response.Ok();
             Assert.IsType<GetExtendedList>(model);
         }
@@ -138,7 +138,7 @@ namespace BrevoDotNet.Test.Api
             Client.Option<long> limit = default!;
             Client.Option<long> offset = default!;
             Client.Option<string> sort = default!;
-            var response = await _instance.GetListsAsync(limit, offset, sort);
+            var response = await _instance.GetListsAsync(limit, offset, sort, TestContext.Current.CancellationToken);
             var model = response.Ok();
             Assert.IsType<GetLists>(model);
         }
@@ -151,7 +151,7 @@ namespace BrevoDotNet.Test.Api
         {
             long listId = default!;
             RemoveContactFromList contactEmails = default!;
-            var response = await _instance.RemoveContactFromListAsync(listId, contactEmails);
+            var response = await _instance.RemoveContactFromListAsync(listId, contactEmails, TestContext.Current.CancellationToken);
             var model = response.Created();
             Assert.IsType<PostContactInfo>(model);
         }
@@ -164,7 +164,7 @@ namespace BrevoDotNet.Test.Api
         {
             long listId = default!;
             UpdateList updateList = default!;
-            await _instance.UpdateListAsync(listId, updateList);
+            await _instance.UpdateListAsync(listId, updateList, TestContext.Current.CancellationToken);
         }
     }
 }

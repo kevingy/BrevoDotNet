@@ -66,7 +66,7 @@ namespace BrevoDotNet.Test.Api
             Client.Option<string> varEvent = default!;
             Client.Option<string> tags = default!;
             Client.Option<string> sort = default!;
-            var response = await _instance.GetSmsEventsAsync(limit, startDate, endDate, offset, days, phoneNumber, varEvent, tags, sort);
+            var response = await _instance.GetSmsEventsAsync(limit, startDate, endDate, offset, days, phoneNumber, varEvent, tags, sort, TestContext.Current.CancellationToken);
             var model = response.Ok();
             Assert.IsType<GetSmsEventReport>(model);
         }
@@ -81,7 +81,7 @@ namespace BrevoDotNet.Test.Api
             Client.Option<string> endDate = default!;
             Client.Option<int> days = default!;
             Client.Option<string> tag = default!;
-            var response = await _instance.GetTransacAggregatedSmsReportAsync(startDate, endDate, days, tag);
+            var response = await _instance.GetTransacAggregatedSmsReportAsync(startDate, endDate, days, tag, TestContext.Current.CancellationToken);
             var model = response.Ok();
             Assert.IsType<GetTransacAggregatedSmsReport>(model);
         }
@@ -97,7 +97,7 @@ namespace BrevoDotNet.Test.Api
             Client.Option<int> days = default!;
             Client.Option<string> tag = default!;
             Client.Option<string> sort = default!;
-            var response = await _instance.GetTransacSmsReportAsync(startDate, endDate, days, tag, sort);
+            var response = await _instance.GetTransacSmsReportAsync(startDate, endDate, days, tag, sort, TestContext.Current.CancellationToken);
             var model = response.Ok();
             Assert.IsType<GetTransacSmsReport>(model);
         }
@@ -109,7 +109,7 @@ namespace BrevoDotNet.Test.Api
         public async Task SendTransacSmsAsyncTest()
         {
             SendTransacSms sendTransacSms = default!;
-            var response = await _instance.SendTransacSmsAsync(sendTransacSms);
+            var response = await _instance.SendTransacSmsAsync(sendTransacSms, TestContext.Current.CancellationToken);
             var model = response.Created();
             Assert.IsType<SendSms>(model);
         }

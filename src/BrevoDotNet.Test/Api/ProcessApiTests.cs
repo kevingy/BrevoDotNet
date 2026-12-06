@@ -58,7 +58,7 @@ namespace BrevoDotNet.Test.Api
         public async Task GetProcessAsyncTest()
         {
             long processId = default!;
-            var response = await _instance.GetProcessAsync(processId);
+            var response = await _instance.GetProcessAsync(processId, TestContext.Current.CancellationToken);
             var model = response.Ok();
             Assert.IsType<GetProcess>(model);
         }
@@ -71,7 +71,7 @@ namespace BrevoDotNet.Test.Api
         {
             Client.Option<long> limit = default!;
             Client.Option<long> offset = default!;
-            var response = await _instance.GetProcessesAsync(limit, offset);
+            var response = await _instance.GetProcessesAsync(limit, offset, TestContext.Current.CancellationToken);
             var model = response.Ok();
             Assert.IsType<GetProcesses>(model);
         }

@@ -55,7 +55,7 @@ namespace BrevoDotNet.Test.Api
             var (host, handler) = CreateHost();
             var accountApi = host.Services.GetRequiredService<IAccountApi>();
 
-            await accountApi.GetAccountAsync();
+            await accountApi.GetAccountAsync(TestContext.Current.CancellationToken);
 
             Assert.NotNull(handler.LastRequest);
             Assert.Equal(HttpMethod.Get, handler.LastRequest!.Method);

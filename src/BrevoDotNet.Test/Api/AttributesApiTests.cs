@@ -60,7 +60,7 @@ namespace BrevoDotNet.Test.Api
             string attributeCategory = default!;
             string attributeName = default!;
             CreateAttribute createAttribute = default!;
-            await _instance.CreateAttributeAsync(attributeCategory, attributeName, createAttribute);
+            await _instance.CreateAttributeAsync(attributeCategory, attributeName, createAttribute, TestContext.Current.CancellationToken);
         }
 
         /// <summary>
@@ -71,7 +71,7 @@ namespace BrevoDotNet.Test.Api
         {
             string attributeCategory = default!;
             string attributeName = default!;
-            await _instance.DeleteAttributeAsync(attributeCategory, attributeName);
+            await _instance.DeleteAttributeAsync(attributeCategory, attributeName, TestContext.Current.CancellationToken);
         }
 
         /// <summary>
@@ -80,7 +80,7 @@ namespace BrevoDotNet.Test.Api
         [Fact (Skip = "not implemented")]
         public async Task GetAttributesAsyncTest()
         {
-            var response = await _instance.GetAttributesAsync();
+            var response = await _instance.GetAttributesAsync(TestContext.Current.CancellationToken);
             var model = response.Ok();
             Assert.IsType<GetAttributes>(model);
         }
@@ -94,7 +94,7 @@ namespace BrevoDotNet.Test.Api
             string attributeCategory = default!;
             string attributeName = default!;
             UpdateAttribute updateAttribute = default!;
-            await _instance.UpdateAttributeAsync(attributeCategory, attributeName, updateAttribute);
+            await _instance.UpdateAttributeAsync(attributeCategory, attributeName, updateAttribute, TestContext.Current.CancellationToken);
         }
     }
 }
