@@ -241,6 +241,7 @@ namespace BrevoDotNet.Test.Api
         /// Test SendTemplate
         /// </summary>
         [Fact (Skip = "not implemented")]
+#pragma warning disable CS0612 // Deliberately exercises the obsolete SendTemplateAsync overload; test itself is skipped pending implementation.
         public async Task SendTemplateAsyncTest()
         {
             long templateId = default!;
@@ -249,6 +250,7 @@ namespace BrevoDotNet.Test.Api
             var model = response.Created();
             Assert.IsType<SendTemplateEmail>(model);
         }
+#pragma warning restore CS0612
 
         /// <summary>
         /// Test SendTestTemplate
