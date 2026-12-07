@@ -40,12 +40,18 @@ namespace BrevoDotNet.Client
 
                 foreach (string header in headers)
                 {
-                    global::System.Threading.Channels.BoundedChannelOptions options = new global::System.Threading.Channels.BoundedChannelOptions(apiKeyTokenContainer.Tokens.Count(t => ClientUtils.ApiKeyHeaderToString(t.Header).Equals(header)))
+                    ApiKeyToken[] tokensForHeader = apiKeyTokenContainer.Tokens.Where(t => ClientUtils.ApiKeyHeaderToString(t.Header).Equals(header)).ToArray();
+
+                    global::System.Threading.Channels.BoundedChannelOptions options = new global::System.Threading.Channels.BoundedChannelOptions(tokensForHeader.Length)
                     {
                         FullMode = global::System.Threading.Channels.BoundedChannelFullMode.DropWrite
                     };
 
-                    AvailableTokens.Add(header, global::System.Threading.Channels.Channel.CreateBounded<TTokenBase>(options));
+                    global::System.Threading.Channels.Channel<TTokenBase> channel = global::System.Threading.Channels.Channel.CreateBounded<TTokenBase>(options);
+                    AvailableTokens.Add(header, channel);
+
+                    foreach (ApiKeyToken token in tokensForHeader)
+                        ((TokenBase) token).TokenBecameAvailable += ((sender) => channel.Writer.TryWrite((TTokenBase) sender));
                 }
             }
             else
@@ -55,18 +61,30 @@ namespace BrevoDotNet.Client
                     FullMode = global::System.Threading.Channels.BoundedChannelFullMode.DropWrite
                 };
 
-                AvailableTokens.Add(string.Empty, global::System.Threading.Channels.Channel.CreateBounded<TTokenBase>(options));
-            }
+                global::System.Threading.Channels.Channel<TTokenBase> channel = global::System.Threading.Channels.Channel.CreateBounded<TTokenBase>(options);
+                AvailableTokens.Add(string.Empty, channel);
 
-            foreach(global::System.Threading.Channels.Channel<TTokenBase> tokens in AvailableTokens.Values)
                 for (int i = 0; i < _tokens.Length; i++)
-                    _tokens[i].TokenBecameAvailable += ((sender) => tokens.Writer.TryWrite((TTokenBase) sender));
+                    _tokens[i].TokenBecameAvailable += ((sender) => channel.Writer.TryWrite((TTokenBase) sender));
+            }
         }
 
         internal override async System.Threading.Tasks.ValueTask<TTokenBase> GetAsync(string header = "", System.Threading.CancellationToken cancellation = default)
         {
             if (!AvailableTokens.TryGetValue(header, out global::System.Threading.Channels.Channel<TTokenBase>? tokens))
-                throw new KeyNotFoundException($"Could not locate a token for header '{header}'.");
+            {
+                // Some Brevo endpoints accept either "api-key" or "partner-key" as authentication.
+                // If a caller requested "api-key" but only a "partner-key" token was registered, fall back to it.
+                if (header.Equals(ClientUtils.ApiKeyHeaderToString(ClientUtils.ApiKeyHeader.Api_key), StringComparison.Ordinal) &&
+                    AvailableTokens.TryGetValue(ClientUtils.ApiKeyHeaderToString(ClientUtils.ApiKeyHeader.Partner_key), out tokens))
+                {
+                    // fall through to use the partner-key channel
+                }
+                else
+                {
+                    throw new KeyNotFoundException($"Could not locate a token for header '{header}'.");
+                }
+            }
 
             return await tokens.Reader.ReadAsync(cancellation).ConfigureAwait(false);
         }
