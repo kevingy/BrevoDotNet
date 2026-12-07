@@ -57,7 +57,7 @@ namespace BrevoDotNet.Test.Api
         [Fact (Skip = "not implemented")]
         public async Task GetAccountAsyncTest()
         {
-            var response = await _instance.GetAccountAsync();
+            var response = await _instance.GetAccountAsync(TestContext.Current.CancellationToken);
             var model = response.Ok();
             Assert.IsType<GetAccount>(model);
         }

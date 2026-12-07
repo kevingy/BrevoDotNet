@@ -58,7 +58,7 @@ namespace BrevoDotNet.Test.Api
         public async Task CreateFolderAsyncTest()
         {
             CreateUpdateFolder createFolder = default!;
-            var response = await _instance.CreateFolderAsync(createFolder);
+            var response = await _instance.CreateFolderAsync(createFolder, TestContext.Current.CancellationToken);
             var model = response.Created();
             Assert.IsType<CreateModel>(model);
         }
@@ -70,7 +70,7 @@ namespace BrevoDotNet.Test.Api
         public async Task DeleteFolderAsyncTest()
         {
             long folderId = default!;
-            await _instance.DeleteFolderAsync(folderId);
+            await _instance.DeleteFolderAsync(folderId, TestContext.Current.CancellationToken);
         }
 
         /// <summary>
@@ -80,7 +80,7 @@ namespace BrevoDotNet.Test.Api
         public async Task GetFolderAsyncTest()
         {
             long folderId = default!;
-            var response = await _instance.GetFolderAsync(folderId);
+            var response = await _instance.GetFolderAsync(folderId, TestContext.Current.CancellationToken);
             var model = response.Ok();
             Assert.IsType<GetFolder>(model);
         }
@@ -95,7 +95,7 @@ namespace BrevoDotNet.Test.Api
             Client.Option<long> limit = default!;
             Client.Option<long> offset = default!;
             Client.Option<string> sort = default!;
-            var response = await _instance.GetFolderListsAsync(folderId, limit, offset, sort);
+            var response = await _instance.GetFolderListsAsync(folderId, limit, offset, sort, TestContext.Current.CancellationToken);
             var model = response.Ok();
             Assert.IsType<GetFolderLists>(model);
         }
@@ -109,7 +109,7 @@ namespace BrevoDotNet.Test.Api
             long limit = default!;
             long offset = default!;
             Client.Option<string> sort = default!;
-            var response = await _instance.GetFoldersAsync(limit, offset, sort);
+            var response = await _instance.GetFoldersAsync(limit, offset, sort, TestContext.Current.CancellationToken);
             var model = response.Ok();
             Assert.IsType<GetFolders>(model);
         }
@@ -122,7 +122,7 @@ namespace BrevoDotNet.Test.Api
         {
             long folderId = default!;
             CreateUpdateFolder updateFolder = default!;
-            await _instance.UpdateFolderAsync(folderId, updateFolder);
+            await _instance.UpdateFolderAsync(folderId, updateFolder, TestContext.Current.CancellationToken);
         }
     }
 }

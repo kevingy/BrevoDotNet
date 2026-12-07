@@ -58,7 +58,7 @@ namespace BrevoDotNet.Test.Api
         public async Task CreateSenderAsyncTest()
         {
             Client.Option<CreateSender> sender = default!;
-            var response = await _instance.CreateSenderAsync(sender);
+            var response = await _instance.CreateSenderAsync(sender, TestContext.Current.CancellationToken);
             var model = response.Created();
             Assert.IsType<CreateSenderModel>(model);
         }
@@ -70,7 +70,7 @@ namespace BrevoDotNet.Test.Api
         public async Task DeleteSenderAsyncTest()
         {
             long senderId = default!;
-            await _instance.DeleteSenderAsync(senderId);
+            await _instance.DeleteSenderAsync(senderId, TestContext.Current.CancellationToken);
         }
 
         /// <summary>
@@ -79,7 +79,7 @@ namespace BrevoDotNet.Test.Api
         [Fact (Skip = "not implemented")]
         public async Task GetIpsAsyncTest()
         {
-            var response = await _instance.GetIpsAsync();
+            var response = await _instance.GetIpsAsync(TestContext.Current.CancellationToken);
             var model = response.Ok();
             Assert.IsType<GetIps>(model);
         }
@@ -91,7 +91,7 @@ namespace BrevoDotNet.Test.Api
         public async Task GetIpsFromSenderAsyncTest()
         {
             long senderId = default!;
-            var response = await _instance.GetIpsFromSenderAsync(senderId);
+            var response = await _instance.GetIpsFromSenderAsync(senderId, TestContext.Current.CancellationToken);
             var model = response.Ok();
             Assert.IsType<GetIpsFromSender>(model);
         }
@@ -104,7 +104,7 @@ namespace BrevoDotNet.Test.Api
         {
             Client.Option<string> ip = default!;
             Client.Option<string> domain = default!;
-            var response = await _instance.GetSendersAsync(ip, domain);
+            var response = await _instance.GetSendersAsync(ip, domain, TestContext.Current.CancellationToken);
             var model = response.Ok();
             Assert.IsType<GetSendersList>(model);
         }
@@ -117,7 +117,7 @@ namespace BrevoDotNet.Test.Api
         {
             long senderId = default!;
             Client.Option<UpdateSender> sender = default!;
-            await _instance.UpdateSenderAsync(senderId, sender);
+            await _instance.UpdateSenderAsync(senderId, sender, TestContext.Current.CancellationToken);
         }
     }
 }

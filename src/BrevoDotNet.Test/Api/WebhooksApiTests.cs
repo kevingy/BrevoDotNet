@@ -58,7 +58,7 @@ namespace BrevoDotNet.Test.Api
         public async Task CreateWebhookAsyncTest()
         {
             CreateWebhook createWebhook = default!;
-            var response = await _instance.CreateWebhookAsync(createWebhook);
+            var response = await _instance.CreateWebhookAsync(createWebhook, TestContext.Current.CancellationToken);
             var model = response.Created();
             Assert.IsType<CreateModel>(model);
         }
@@ -70,7 +70,7 @@ namespace BrevoDotNet.Test.Api
         public async Task DeleteWebhookAsyncTest()
         {
             long webhookId = default!;
-            await _instance.DeleteWebhookAsync(webhookId);
+            await _instance.DeleteWebhookAsync(webhookId, TestContext.Current.CancellationToken);
         }
 
         /// <summary>
@@ -80,7 +80,7 @@ namespace BrevoDotNet.Test.Api
         public async Task GetWebhookAsyncTest()
         {
             long webhookId = default!;
-            var response = await _instance.GetWebhookAsync(webhookId);
+            var response = await _instance.GetWebhookAsync(webhookId, TestContext.Current.CancellationToken);
             var model = response.Ok();
             Assert.IsType<GetWebhook>(model);
         }
@@ -93,7 +93,7 @@ namespace BrevoDotNet.Test.Api
         {
             Client.Option<string> type = default!;
             Client.Option<string> sort = default!;
-            var response = await _instance.GetWebhooksAsync(type, sort);
+            var response = await _instance.GetWebhooksAsync(type, sort, TestContext.Current.CancellationToken);
             var model = response.Ok();
             Assert.IsType<GetWebhooks>(model);
         }
@@ -106,7 +106,7 @@ namespace BrevoDotNet.Test.Api
         {
             long webhookId = default!;
             UpdateWebhook updateWebhook = default!;
-            await _instance.UpdateWebhookAsync(webhookId, updateWebhook);
+            await _instance.UpdateWebhookAsync(webhookId, updateWebhook, TestContext.Current.CancellationToken);
         }
     }
 }

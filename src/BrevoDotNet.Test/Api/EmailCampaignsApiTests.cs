@@ -58,7 +58,7 @@ namespace BrevoDotNet.Test.Api
         public async Task CreateEmailCampaignAsyncTest()
         {
             CreateEmailCampaign emailCampaigns = default!;
-            var response = await _instance.CreateEmailCampaignAsync(emailCampaigns);
+            var response = await _instance.CreateEmailCampaignAsync(emailCampaigns, TestContext.Current.CancellationToken);
             var model = response.Created();
             Assert.IsType<CreateModel>(model);
         }
@@ -70,7 +70,7 @@ namespace BrevoDotNet.Test.Api
         public async Task DeleteEmailCampaignAsyncTest()
         {
             long campaignId = default!;
-            await _instance.DeleteEmailCampaignAsync(campaignId);
+            await _instance.DeleteEmailCampaignAsync(campaignId, TestContext.Current.CancellationToken);
         }
 
         /// <summary>
@@ -81,7 +81,7 @@ namespace BrevoDotNet.Test.Api
         {
             long campaignId = default!;
             Client.Option<EmailExportRecipients> recipientExport = default!;
-            var response = await _instance.EmailExportRecipientsAsync(campaignId, recipientExport);
+            var response = await _instance.EmailExportRecipientsAsync(campaignId, recipientExport, TestContext.Current.CancellationToken);
             var model = response.Accepted();
             Assert.IsType<CreatedProcessId>(model);
         }
@@ -93,7 +93,7 @@ namespace BrevoDotNet.Test.Api
         public async Task GetAbTestCampaignResultAsyncTest()
         {
             long campaignId = default!;
-            var response = await _instance.GetAbTestCampaignResultAsync(campaignId);
+            var response = await _instance.GetAbTestCampaignResultAsync(campaignId, TestContext.Current.CancellationToken);
             var model = response.Ok();
             Assert.IsType<AbTestCampaignResult>(model);
         }
@@ -106,7 +106,7 @@ namespace BrevoDotNet.Test.Api
         {
             long campaignId = default!;
             Client.Option<string> statistics = default!;
-            var response = await _instance.GetEmailCampaignAsync(campaignId, statistics);
+            var response = await _instance.GetEmailCampaignAsync(campaignId, statistics, TestContext.Current.CancellationToken);
             var model = response.Ok();
             Assert.IsType<GetEmailCampaign>(model);
         }
@@ -125,7 +125,7 @@ namespace BrevoDotNet.Test.Api
             Client.Option<long> limit = default!;
             Client.Option<long> offset = default!;
             Client.Option<bool> excludeHtmlContent = default!;
-            var response = await _instance.GetEmailCampaignsAsync(type, status, statistics, startDate, endDate, limit, offset, excludeHtmlContent);
+            var response = await _instance.GetEmailCampaignsAsync(type, status, statistics, startDate, endDate, limit, offset, excludeHtmlContent, TestContext.Current.CancellationToken);
             var model = response.Ok();
             Assert.IsType<GetEmailCampaigns>(model);
         }
@@ -137,7 +137,7 @@ namespace BrevoDotNet.Test.Api
         public async Task GetSharedTemplateUrlAsyncTest()
         {
             long campaignId = default!;
-            var response = await _instance.GetSharedTemplateUrlAsync(campaignId);
+            var response = await _instance.GetSharedTemplateUrlAsync(campaignId, TestContext.Current.CancellationToken);
             var model = response.Ok();
             Assert.IsType<GetSharedTemplateUrl>(model);
         }
@@ -149,7 +149,7 @@ namespace BrevoDotNet.Test.Api
         public async Task SendEmailCampaignNowAsyncTest()
         {
             long campaignId = default!;
-            await _instance.SendEmailCampaignNowAsync(campaignId);
+            await _instance.SendEmailCampaignNowAsync(campaignId, TestContext.Current.CancellationToken);
         }
 
         /// <summary>
@@ -160,7 +160,7 @@ namespace BrevoDotNet.Test.Api
         {
             long campaignId = default!;
             SendReport sendReport = default!;
-            await _instance.SendReportAsync(campaignId, sendReport);
+            await _instance.SendReportAsync(campaignId, sendReport, TestContext.Current.CancellationToken);
         }
 
         /// <summary>
@@ -171,7 +171,7 @@ namespace BrevoDotNet.Test.Api
         {
             long campaignId = default!;
             SendTestEmail emailTo = default!;
-            await _instance.SendTestEmailAsync(campaignId, emailTo);
+            await _instance.SendTestEmailAsync(campaignId, emailTo, TestContext.Current.CancellationToken);
         }
 
         /// <summary>
@@ -182,7 +182,7 @@ namespace BrevoDotNet.Test.Api
         {
             long campaignId = default!;
             UpdateCampaignStatus status = default!;
-            await _instance.UpdateCampaignStatusAsync(campaignId, status);
+            await _instance.UpdateCampaignStatusAsync(campaignId, status, TestContext.Current.CancellationToken);
         }
 
         /// <summary>
@@ -193,7 +193,7 @@ namespace BrevoDotNet.Test.Api
         {
             long campaignId = default!;
             UpdateEmailCampaign emailCampaign = default!;
-            await _instance.UpdateEmailCampaignAsync(campaignId, emailCampaign);
+            await _instance.UpdateEmailCampaignAsync(campaignId, emailCampaign, TestContext.Current.CancellationToken);
         }
 
         /// <summary>
@@ -203,7 +203,7 @@ namespace BrevoDotNet.Test.Api
         public async Task UploadImageToGalleryAsyncTest()
         {
             UploadImageToGallery uploadImage = default!;
-            await _instance.UploadImageToGalleryAsync(uploadImage);
+            await _instance.UploadImageToGalleryAsync(uploadImage, TestContext.Current.CancellationToken);
         }
     }
 }

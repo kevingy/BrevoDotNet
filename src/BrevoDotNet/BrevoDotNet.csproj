@@ -2,19 +2,19 @@
 
   <PropertyGroup>
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo> <!-- setting GenerateAssemblyInfo to false causes this bug https://github.com/dotnet/project-system/issues/3934 -->
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <AssemblyName>BrevoDotNet</AssemblyName>
     <PackageId>BrevoDotNet</PackageId>
     <OutputType>Library</OutputType>
     <Authors>Nicolas Mehlei</Authors>
     <Company>Nicolas Mehlei Einzelunternehmung</Company>
-    <AssemblyTitle>OpenAPI Library</AssemblyTitle>
-    <Description>A library generated from a OpenAPI doc</Description>
+    <AssemblyTitle>Brevo API Client Library</AssemblyTitle>
+    <Description>A .NET client library for the Brevo transactional/marketing API, generated from an OpenAPI doc</Description>
     <Copyright>No Copyright</Copyright>
     <RootNamespace>BrevoDotNet</RootNamespace>
-    <Version>0.0.1</Version>
+    <Version>1.0.0</Version>
     <DocumentationFile>bin\$(Configuration)\$(TargetFramework)\BrevoDotNet.xml</DocumentationFile>
-    <RepositoryUrl>https://github.com/nmehlei/BrevoDotNet</RepositoryUrl>
+    <RepositoryUrl>https://github.com/kevingy/BrevoDotNet</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageReleaseNotes>Minor update</PackageReleaseNotes>
     <Nullable>enable</Nullable>
@@ -31,12 +31,20 @@
     <!-- <SymbolPackageFormat>none</SymbolPackageFormat> --><!-- Don't generate a .snupkg -->
   </PropertyGroup>
 
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <TreatWarningsAsErrors>True</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <TreatWarningsAsErrors>True</TreatWarningsAsErrors>
+  </PropertyGroup>
+
   <ItemGroup>
-    <PackageReference Include="Microsoft.Extensions.Http" Version="8.0.0" />
-    <PackageReference Include="Microsoft.Extensions.Hosting" Version="8.0.0" />
-    <PackageReference Include="Microsoft.Extensions.Http.Polly" Version="8.0.8" />
-    <PackageReference Include="Microsoft.Net.Http.Headers" Version="8.0.8" />
-    <PackageReference Include="Microsoft.SourceLink.GitHub" Version="8.0.0">
+    <PackageReference Include="Microsoft.Extensions.Http" Version="10.0.15" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.15" />
+    <PackageReference Include="Microsoft.Extensions.Http.Polly" Version="10.0.15" />
+    <PackageReference Include="Microsoft.Net.Http.Headers" Version="10.0.15" />
+    <PackageReference Include="Microsoft.SourceLink.GitHub" Version="11.0.100">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>

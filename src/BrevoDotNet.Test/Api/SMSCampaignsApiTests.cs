@@ -58,7 +58,7 @@ namespace BrevoDotNet.Test.Api
         public async Task CreateSmsCampaignAsyncTest()
         {
             CreateSmsCampaign createSmsCampaign = default!;
-            var response = await _instance.CreateSmsCampaignAsync(createSmsCampaign);
+            var response = await _instance.CreateSmsCampaignAsync(createSmsCampaign, TestContext.Current.CancellationToken);
             var model = response.Created();
             Assert.IsType<CreateModel>(model);
         }
@@ -70,7 +70,7 @@ namespace BrevoDotNet.Test.Api
         public async Task DeleteSmsCampaignAsyncTest()
         {
             long campaignId = default!;
-            await _instance.DeleteSmsCampaignAsync(campaignId);
+            await _instance.DeleteSmsCampaignAsync(campaignId, TestContext.Current.CancellationToken);
         }
 
         /// <summary>
@@ -80,7 +80,7 @@ namespace BrevoDotNet.Test.Api
         public async Task GetSmsCampaignAsyncTest()
         {
             long campaignId = default!;
-            var response = await _instance.GetSmsCampaignAsync(campaignId);
+            var response = await _instance.GetSmsCampaignAsync(campaignId, TestContext.Current.CancellationToken);
             var model = response.Ok();
             Assert.IsType<GetSmsCampaign>(model);
         }
@@ -96,7 +96,7 @@ namespace BrevoDotNet.Test.Api
             Client.Option<DateTime> endDate = default!;
             Client.Option<long> limit = default!;
             Client.Option<long> offset = default!;
-            var response = await _instance.GetSmsCampaignsAsync(status, startDate, endDate, limit, offset);
+            var response = await _instance.GetSmsCampaignsAsync(status, startDate, endDate, limit, offset, TestContext.Current.CancellationToken);
             var model = response.Ok();
             Assert.IsType<GetSmsCampaigns>(model);
         }
@@ -109,7 +109,7 @@ namespace BrevoDotNet.Test.Api
         {
             long campaignId = default!;
             Client.Option<RequestSmsRecipientExport> recipientExport = default!;
-            var response = await _instance.RequestSmsRecipientExportAsync(campaignId, recipientExport);
+            var response = await _instance.RequestSmsRecipientExportAsync(campaignId, recipientExport, TestContext.Current.CancellationToken);
             var model = response.Accepted();
             Assert.IsType<CreatedProcessId>(model);
         }
@@ -121,7 +121,7 @@ namespace BrevoDotNet.Test.Api
         public async Task SendSmsCampaignNowAsyncTest()
         {
             long campaignId = default!;
-            await _instance.SendSmsCampaignNowAsync(campaignId);
+            await _instance.SendSmsCampaignNowAsync(campaignId, TestContext.Current.CancellationToken);
         }
 
         /// <summary>
@@ -132,7 +132,7 @@ namespace BrevoDotNet.Test.Api
         {
             long campaignId = default!;
             SendReport sendReport = default!;
-            await _instance.SendSmsReportAsync(campaignId, sendReport);
+            await _instance.SendSmsReportAsync(campaignId, sendReport, TestContext.Current.CancellationToken);
         }
 
         /// <summary>
@@ -143,7 +143,7 @@ namespace BrevoDotNet.Test.Api
         {
             long campaignId = default!;
             SendTestSms phoneNumber = default!;
-            await _instance.SendTestSmsAsync(campaignId, phoneNumber);
+            await _instance.SendTestSmsAsync(campaignId, phoneNumber, TestContext.Current.CancellationToken);
         }
 
         /// <summary>
@@ -154,7 +154,7 @@ namespace BrevoDotNet.Test.Api
         {
             long campaignId = default!;
             UpdateSmsCampaign updateSmsCampaign = default!;
-            await _instance.UpdateSmsCampaignAsync(campaignId, updateSmsCampaign);
+            await _instance.UpdateSmsCampaignAsync(campaignId, updateSmsCampaign, TestContext.Current.CancellationToken);
         }
 
         /// <summary>
@@ -165,7 +165,7 @@ namespace BrevoDotNet.Test.Api
         {
             long campaignId = default!;
             UpdateCampaignStatus status = default!;
-            await _instance.UpdateSmsCampaignStatusAsync(campaignId, status);
+            await _instance.UpdateSmsCampaignStatusAsync(campaignId, status, TestContext.Current.CancellationToken);
         }
     }
 }

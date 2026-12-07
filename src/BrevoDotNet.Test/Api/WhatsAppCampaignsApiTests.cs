@@ -58,7 +58,7 @@ namespace BrevoDotNet.Test.Api
         public async Task DeleteWhatsAppCampaignAsyncTest()
         {
             long campaignId = default!;
-            await _instance.DeleteWhatsAppCampaignAsync(campaignId);
+            await _instance.DeleteWhatsAppCampaignAsync(campaignId, TestContext.Current.CancellationToken);
         }
 
         /// <summary>
@@ -68,7 +68,7 @@ namespace BrevoDotNet.Test.Api
         public async Task GetWhatsAppCampaignAsyncTest()
         {
             long campaignId = default!;
-            var response = await _instance.GetWhatsAppCampaignAsync(campaignId);
+            var response = await _instance.GetWhatsAppCampaignAsync(campaignId, TestContext.Current.CancellationToken);
             var model = response.Ok();
             Assert.IsType<GetWhatsappCampaignOverview>(model);
         }
@@ -84,7 +84,7 @@ namespace BrevoDotNet.Test.Api
             Client.Option<long> limit = default!;
             Client.Option<long> offset = default!;
             Client.Option<string> sort = default!;
-            var response = await _instance.GetWhatsAppCampaignsAsync(startDate, endDate, limit, offset, sort);
+            var response = await _instance.GetWhatsAppCampaignsAsync(startDate, endDate, limit, offset, sort, TestContext.Current.CancellationToken);
             var model = response.Ok();
             Assert.IsType<GetWhatsappCampaigns>(model);
         }
@@ -100,7 +100,7 @@ namespace BrevoDotNet.Test.Api
             Client.Option<long> limit = default!;
             Client.Option<long> offset = default!;
             Client.Option<string> sort = default!;
-            var response = await _instance.GetWhatsAppTemplatesAsync(startDate, endDate, limit, offset, sort);
+            var response = await _instance.GetWhatsAppTemplatesAsync(startDate, endDate, limit, offset, sort, TestContext.Current.CancellationToken);
             var model = response.Ok();
             Assert.IsType<GetWATemplates>(model);
         }
